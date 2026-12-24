@@ -379,11 +379,11 @@ static s32 __cycle(struct ehci_hcd * ehci, usbstorage_handle *dev, u8 lun, u8 *b
 				if (retval == -ENODEV || retval == -ETIMEDOUT) break;
 
 				if (retval < 0)
-					continue; //reset+retry
+					break; //reset+retry
 
 				if (retval != thisLen && len > 0) {
 					retval = USBSTORAGE_EDATARESIDUE;
-					continue; //reset+retry
+					break; //reset+retry
 				}
 				len -= retval;
 				buffer += retval;
@@ -404,7 +404,7 @@ static s32 __cycle(struct ehci_hcd * ehci, usbstorage_handle *dev, u8 lun, u8 *b
 				if (retval == -ENODEV || retval == -ETIMEDOUT) break;
 
 				if (retval < 0)
-					continue; //reset+retry
+					break; //reset+retry
 				//hexdump(buffer,retval);
 
 				len -= retval;
@@ -412,7 +412,7 @@ static s32 __cycle(struct ehci_hcd * ehci, usbstorage_handle *dev, u8 lun, u8 *b
 
 				if (retval != thisLen) {
 					retval = -1;
-					continue; //reset+retry
+					break; //reset+retry
 				}
 			}
 
